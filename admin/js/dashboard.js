@@ -1,5 +1,5 @@
 import { requireAdmin, getAdminName, sb } from './auth.js';
-import { $, toast, selectAll } from './api.js';
+import { $, $$, toast, selectAll } from './api.js';
 import { initPhotos } from './photos.js';
 import { initVideos } from './videos.js';
 import { initTimeline } from './timeline.js';

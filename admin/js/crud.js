@@ -68,7 +68,7 @@ export function initCrud(cfg) {
       const date = r[cfg.dateField || 'event_date'] ? fmtDate(r[cfg.dateField || 'event_date']) : '—';
       html += `<tr>
         ${thumb ? `<td>${thumb}</td>` : ''}
-        <td><b>${esc(r[cfg.titleField])}</b>${cfg.subtitle ? `<br><small style="color:#a07e90">${esc(r[cfg.subtitle](r) || '')}</small>` : ''}</td>
+        <td><b>${esc(r[cfg.titleField])}</b>${cfg.subtitle ? `<br><small style="color:#a07e90">${esc(cfg.subtitle(r) || '')}</small>` : ''}</td>
         ${cfg.showDate !== false ? `<td>${date}</td>` : ''}
         <td>${statusPill(r)}</td>
         <td><div class="row-actions">
@@ -264,5 +264,6 @@ export function initCrud(cfg) {
     }
   });
 
+  load();
   return { load, resetForm };
 }
