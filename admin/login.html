@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — Forever &amp; Always</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  body { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #FCE4EC, #F8BBD0 45%, #FFF7F8); padding: 20px; }
+  .login-card { background: #fff; border-radius: 24px; padding: 44px 38px; width: 100%;
+    max-width: 400px; box-shadow: 0 20px 50px rgba(214,108,155,.25); text-align: center; }
+  .login-card h1 { font-family: 'Poppins',sans-serif; font-size: 1.5rem; color: #8F526C; }
+  .login-card .sub { font-family: 'Great Vibes', cursive; font-size: 1.9rem; color: #D66C9B; margin-bottom: 24px; }
+  .login-card label { display: block; text-align: left; font-weight: 600; font-size: .85rem;
+    color: #5C3A4D; margin: 14px 0 6px; }
+  .login-card input { width: 100%; padding: 12px 16px; border-radius: 12px; border: 2px solid #FCE4EC;
+    font-family: inherit; font-size: .95rem; outline: none; transition: border-color .2s; }
+  .login-card input:focus { border-color: #D66C9B; }
+  .login-card button { width: 100%; margin-top: 22px; padding: 14px; border: none; border-radius: 50px;
+    background: linear-gradient(135deg, #D66C9B, #8F526C); color: #fff; font-weight: 700;
+    font-size: 1rem; cursor: pointer; transition: transform .2s; }
+  .login-card button:hover { transform: translateY(-2px); }
+  .login-card button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+  #loginError { color: #c0392b; font-size: .85rem; margin-top: 12px; min-height: 1.2em; }
+  .login-note { margin-top: 20px; font-size: .78rem; color: #a07e90; }
+</style>
+</head>
+<body>
+  <div class="login-card">
+    <h1>Forever &amp; Always</h1>
+    <div class="sub">Admin Panel</div>
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input type="email" id="email" required autocomplete="username" placeholder="admin@email.com">
+      <label for="password">Password</label>
+      <input type="password" id="password" required autocomplete="current-password" placeholder="••••••••">
+      <button type="submit" id="loginBtn">Masuk</button>
+      <div id="loginError"></div>
+    </form>
+    <p class="login-note">Akses hanya untuk admin yang telah didaftarkan.</p>
+  </div>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever &amp; Always — Kisah Cinta Kami</title>
+<meta name="description" content="Website kenangan cinta — galeri, perjalanan, surat, dan momen berdua.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+<!-- Navbar -->
+<header class="navbar" id="navbar">
+  <a href="#home" class="nav-logo">Forever <span>&amp;</span> Always</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#memories">Memories</a>
+    <a href="#journey">Journey</a>
+    <a href="#letters">Letters</a>
+    <a href="#game">Game</a>
+    <a href="#videos">Videos</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <p class="hero-eyebrow reveal">✦ Our Love Story ✦</p>
+      <h1 class="hero-title reveal">Forever <span>&amp;</span> Always</h1>
+      <p class="hero-couple reveal" id="heroCouple">—</p>
+      <p class="hero-tagline reveal" id="heroTagline"></p>
+      <p class="hero-message reveal" id="heroMessage"></p>
+      <div class="hero-actions reveal">
+        <a href="#memories" class="btn btn-primary">Explore Our Story</a>
+        <a href="#surprise" class="btn btn-ghost">Beri Kejutan</a>
+      </div>
+      <a href="#counter" class="hero-scroll reveal" aria-label="Scroll ke bawah">♥</a>
+    </div>
+  </section>
+
+  <!-- ============ MEMORIES ============ -->
+  <section class="section" id="memories">
+    <div class="container">
+      <h2 class="section-title reveal">Our <span>Memories</span></h2>
+      <p class="section-sub reveal">Setiap foto menyimpan cerita yang tak ingin terlupakan.</p>
+      <div class="photo-grid" id="photoGrid"></div>
+      <p class="empty-state" id="photosEmpty" hidden>Tidak ada foto yang dipublikasikan.</p>
+    </div>
+  </section>
+
+  <!-- ============ JOURNEY ============ -->
+  <section class="section section-alt" id="journey">
+    <div class="container">
+      <h2 class="section-title reveal">Our <span>Journey</span></h2>
+      <p class="section-sub reveal">Perjalanan kami, momen demi momen.</p>
+      <div class="timeline" id="timelineList"></div>
+      <p class="empty-state" id="timelineEmpty" hidden>Belum ada perjalanan yang dipublikasikan.</p>
+    </div>
+  </section>
+
+  <!-- ============ COUNTER ============ -->
+  <section class="section counter-section" id="counter">
+    <div class="container">
+      <h2 class="section-title reveal">Together <span>Counter</span></h2>
+      <p class="section-sub reveal">Sudah berapa lama kita saling mencintai?</p>
+      <div class="counter-grid" id="counterGrid">
+        <div class="counter-item"><span class="counter-num" id="cYears">0</span><span class="counter-label">Tahun</span></div>
+        <div class="counter-item"><span class="counter-num" id="cMonths">0</span><span class="counter-label">Bulan</span></div>
+        <div class="counter-item"><span class="counter-num" id="cDays">0</span><span class="counter-label">Hari</span></div>
+        <div class="counter-item"><span class="counter-num" id="cHours">0</span><span class="counter-label">Jam</span></div>
+        <div class="counter-item"><span class="counter-num" id="cMinutes">0</span><span class="counter-label">Menit</span></div>
+        <div class="counter-item"><span class="counter-num" id="cSeconds">0</span><span class="counter-label">Detik</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOVE LETTERS ============ -->
+  <section class="section section-alt" id="letters">
+    <div class="container">
+      <h2 class="section-title reveal">Love <span>Letters</span></h2>
+      <p class="section-sub reveal">Surat-surat kecil dari hati ke hati.</p>
+      <div class="letters-grid" id="lettersList"></div>
+      <p class="empty-state" id="lettersEmpty" hidden>Belum ada surat cinta.</p>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section class="section" id="game">
+    <div class="container">
+      <h2 class="section-title reveal">Couple <span>Game</span></h2>
+      <p class="section-sub reveal">Seberapa kenal kamu dengan pasanganmu?</p>
+      <div class="game-card reveal" id="gameCard">
+        <div id="gameStart">
+          <p class="game-desc">Jawab pertanyaan tentang kalian berdua. Skor tertinggi untuk yang paling mengenal!</p>
+          <button class="btn btn-primary" id="gameStartBtn">Mulai Bermain</button>
+        </div>
+        <div id="gamePlay" hidden></div>
+        <div id="gameResult" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIDEOS ============ -->
+  <section class="section section-alt" id="videos">
+    <div class="container">
+      <h2 class="section-title reveal">Our <span>Videos</span></h2>
+      <p class="section-sub reveal">Rekaman momen yang berharga.</p>
+      <div class="video-grid" id="videoGrid"></div>
+      <p class="empty-state" id="videosEmpty" hidden>Belum ada video yang dipublikasikan.</p>
+    </div>
+  </section>
+
+  <!-- ============ SURPRISE ============ -->
+  <section class="section surprise-section" id="surprise">
+    <div class="container center">
+      <h2 class="section-title reveal">Surprise <span>For You</span></h2>
+      <button class="btn btn-surprise reveal" id="surpriseBtn">Buka Kejutan ♥</button>
+    </div>
+  </section>
+</main>
+
+<!-- Music Player -->
+<div class="music-player" id="musicPlayer">
+  <div class="mp-info">
+    <div class="mp-cover">♪</div>
+    <div class="mp-meta">
+      <span class="mp-title" id="mpTitle">Musik Cinta</span>
+      <span class="mp-artist" id="mpArtist">Forever &amp; Always</span>
+    </div>
+  </div>
+  <div class="mp-controls">
+    <button id="mpPrev" aria-label="Lagu sebelumnya">⏮</button>
+    <button id="mpPlay" class="mp-play" aria-label="Putar/Jeda">▶</button>
+    <button id="mpNext" aria-label="Lagu berikutnya">⏭</button>
+  </div>
+  <input type="range" id="mpVolume" class="mp-volume" min="0" max="1" step="0.05" value="0.6" aria-label="Volume">
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" aria-label="Tutup">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Sebelumnya">‹</button>
+  <figure class="lb-figure">
+    <img id="lbImg" src="" alt="">
+    <figcaption>
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+      <time id="lbDate"></time>
+    </figcaption>
+  </figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Berikutnya">›</button>
+</div>
+
+<!-- Letter modal -->
+<div class="modal" id="letterModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="letter-paper">
+    <button class="modal-close" data-close aria-label="Tutup">×</button>
+    <div class="letter-head">
+      <span class="letter-icon">✉</span>
+      <h3 id="letterTitle"></h3>
+      <time id="letterDate"></time>
+    </div>
+    <div class="letter-body" id="letterBody"></div>
+    <div class="letter-foot">Dengan cinta, selamanya ♥</div>
+  </div>
+</div>
+
+<!-- Surprise modal -->
+<div class="modal" id="surpriseModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="surprise-card">
+    <button class="modal-close" data-close aria-label="Tutup">×</button>
+    <div class="surprise-hearts">♥ ♥ ♥</div>
+    <p id="surpriseText"></p>
+  </div>
+</div>
+
+<!-- Confetti canvas -->
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<footer class="footer">
+  <p id="footerText">Dibuat dengan cinta untuk kita berdua.</p>
+  <p class="footer-small">Forever &amp; Always © <span id="year"></span></p>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Forever &amp; Always</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="admin-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">Forever <span>&amp; Always</span></div>
+    <nav id="sideNav">
+      <a href="#dashboard" class="active" data-section="dashboard">📊 Dashboard</a>
+      <a href="#photos" data-section="photos">📷 Kelola Foto</a>
+      <a href="#videos" data-section="videos">🎬 Kelola Video</a>
+      <a href="#timeline" data-section="timeline">🗺️ Timeline</a>
+      <a href="#letters" data-section="letters">💌 Surat Cinta</a>
+      <a href="#music" data-section="music">🎵 Musik</a>
+      <a href="#settings" data-section="settings">⚙️ Pengaturan</a>
+    </nav>
+    <div class="user-box">
+      <div class="name" id="adminName">Admin</div>
+      <div style="font-size:.75rem;opacity:.7" id="adminEmail"></div>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="crumb" id="pageCrumb">Ringkasan konten</div>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="admin-section active" id="sec-dashboard">
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card"><div class="num" id="stPhotos">0</div><div class="lbl">Total Foto</div></div>
+        <div class="stat-card"><div class="num" id="stVideos">0</div><div class="lbl">Total Video</div></div>
+        <div class="stat-card"><div class="num" id="stTimeline">0</div><div class="lbl">Total Timeline</div></div>
+        <div class="stat-card"><div class="num" id="stLetters">0</div><div class="lbl">Total Surat</div></div>
+        <div class="stat-card"><div class="num" id="stMusic">0</div><div class="lbl">Total Lagu</div></div>
+        <div class="stat-card"><div class="num" id="stPublished">0</div><div class="lbl">Konten Publik</div></div>
+        <div class="stat-card"><div class="num" id="stHidden">0</div><div class="lbl">Konten Tersembunyi</div></div>
+      </div>
+      <div class="card">
+        <h2>Selamat datang!</h2>
+        <p style="color:#8a6a7a;font-size:.92rem">
+          Gunakan menu di samping untuk mengelola konten website Forever &amp; Always.
+          Konten yang berstatus <b>Published</b> akan langsung tampil di halaman utama.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ PHOTOS ============ -->
+    <section class="admin-section" id="sec-photos">
+      <div class="split">
+        <div class="card">
+          <h2 id="photoFormTitle">Tambah Foto</h2>
+          <form id="photoForm">
+            <input type="hidden" id="photoId">
+            <div class="form-grid">
+              <label class="f full">Judul
+                <input type="text" id="photoTitle" required placeholder="Contoh: Liburan ke Bali">
+              </label>
+              <label class="f full">Deskripsi
+                <textarea id="photoDesc" placeholder="Cerita singkat tentang foto ini..."></textarea>
+              </label>
+              <label class="f">Tanggal Kejadian
+                <input type="date" id="photoDate">
+              </label>
+              <label class="f">Urutan Tampil
+                <input type="number" id="photoOrder" value="0">
+              </label>
+              <label class="f file-field">File Foto
+                <input type="file" id="photoFile" accept="image/*">
+                <img class="preview" id="photoPreview" alt="preview">
+                <div class="upload-bar" id="photoBar"><i></i></div>
+              </label>
+              <label class="f check-row" style="align-self:end">
+                <input type="checkbox" id="photoPublished" checked> Published
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="photoSubmit">Simpan</button>
+              <button type="button" class="btn btn-secondary" id="photoReset">Reset</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Daftar Foto</h2>
+          <div class="toolbar">
+            <input type="text" id="photoSearch" placeholder="🔍 Cari judul...">
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Preview</th><th>Judul</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="photoList"></tbody>
+          </table></div>
+          <div class="pager" id="photoPager"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIDEOS ============ -->
+    <section class="admin-section" id="sec-videos">
+      <div class="split">
+        <div class="card">
+          <h2 id="videoFormTitle">Tambah Video</h2>
+          <form id="videoForm">
+            <input type="hidden" id="videoId">
+            <div class="form-grid">
+              <label class="f full">Judul
+                <input type="text" id="videoTitle" required placeholder="Contoh: Video Pertama Bareng">
+              </label>
+              <label class="f full">Deskripsi
+                <textarea id="videoDesc" placeholder="Deskripsi video..."></textarea>
+              </label>
+              <label class="f">Tanggal
+                <input type="date" id="videoDate">
+              </label>
+              <label class="f">Urutan Tampil
+                <input type="number" id="videoOrder" value="0">
+              </label>
+              <label class="f file-field">File Video
+                <input type="file" id="videoFile" accept="video/*">
+                <div class="upload-bar" id="videoBar"><i></i></div>
+              </label>
+              <label class="f file-field">Thumbnail (opsional)
+                <input type="file" id="videoThumbFile" accept="image/*">
+                <img class="preview" id="videoThumbPreview" alt="preview">
+                <div class="upload-bar" id="videoThumbBar"><i></i></div>
+              </label>
+              <label class="f check-row" style="align-self:end">
+                <input type="checkbox" id="videoPublished" checked> Published
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="videoSubmit">Simpan</button>
+              <button type="button" class="btn btn-secondary" id="videoReset">Reset</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Daftar Video</h2>
+          <div class="toolbar">
+            <input type="text" id="videoSearch" placeholder="🔍 Cari judul...">
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Judul</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="videoList"></tbody>
+          </table></div>
+          <div class="pager" id="videoPager"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TIMELINE ============ -->
+    <section class="admin-section" id="sec-timeline">
+      <div class="split">
+        <div class="card">
+          <h2 id="tlFormTitle">Tambah Timeline</h2>
+          <form id="tlForm">
+            <input type="hidden" id="tlId">
+            <div class="form-grid">
+              <label class="f">Judul
+                <input type="text" id="tlTitle" required placeholder="Contoh: Pertama Bertemu">
+              </label>
+              <label class="f">Tanggal Kejadian
+                <input type="date" id="tlDate" required>
+              </label>
+              <label class="f full">Deskripsi
+                <textarea id="tlDesc" placeholder="Ceritakan momen ini..."></textarea>
+              </label>
+              <label class="f">Urutan Tampil
+                <input type="number" id="tlOrder" value="0">
+              </label>
+              <label class="f file-field">Foto (opsional)
+                <input type="file" id="tlFile" accept="image/*">
+                <img class="preview" id="tlPreview" alt="preview">
+                <div class="upload-bar" id="tlBar"><i></i></div>
+              </label>
+              <label class="f check-row" style="align-self:end">
+                <input type="checkbox" id="tlPublished" checked> Published
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="tlSubmit">Simpan</button>
+              <button type="button" class="btn btn-secondary" id="tlReset">Reset</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Daftar Timeline</h2>
+          <div class="toolbar">
+            <input type="text" id="tlSearch" placeholder="🔍 Cari judul...">
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Judul</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="tlList"></tbody>
+          </table></div>
+          <div class="pager" id="tlPager"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LETTERS ============ -->
+    <section class="admin-section" id="sec-letters">
+      <div class="split">
+        <div class="card">
+          <h2 id="letterFormTitle">Tambah Surat</h2>
+          <form id="letterForm">
+            <input type="hidden" id="letterId">
+            <div class="form-grid">
+              <label class="f">Judul Surat
+                <input type="text" id="letterTitle" required placeholder="Contoh: Untukmu di Hari Anniversary">
+              </label>
+              <label class="f">Tanggal Surat
+                <input type="date" id="letterDate">
+              </label>
+              <label class="f">Urutan Tampil
+                <input type="number" id="letterOrder" value="0">
+              </label>
+              <label class="f full">Isi Surat
+                <textarea id="letterContent" required style="min-height:200px" placeholder="Tulis isi surat cinta di sini..."></textarea>
+              </label>
+              <label class="f check-row" style="align-self:end">
+                <input type="checkbox" id="letterPublished" checked> Published
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="letterSubmit">Simpan</button>
+              <button type="button" class="btn btn-secondary" id="letterReset">Reset</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Daftar Surat</h2>
+          <div class="toolbar">
+            <input type="text" id="letterSearch" placeholder="🔍 Cari judul...">
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Judul</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="letterList"></tbody>
+          </table></div>
+          <div class="pager" id="letterPager"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MUSIC ============ -->
+    <section class="admin-section" id="sec-music">
+      <div class="split">
+        <div class="card">
+          <h2 id="musicFormTitle">Tambah Lagu</h2>
+          <form id="musicForm">
+            <input type="hidden" id="musicId">
+            <div class="form-grid">
+              <label class="f">Judul Lagu
+                <input type="text" id="musicTitle" required placeholder="Contoh: Perfect">
+              </label>
+              <label class="f">Artis
+                <input type="text" id="musicArtist" placeholder="Contoh: Ed Sheeran">
+              </label>
+              <label class="f">Urutan Tampil
+                <input type="number" id="musicOrder" value="0">
+              </label>
+              <label class="f file-field">File Musik (mp3/wav/ogg)
+                <input type="file" id="musicFile" accept="audio/*">
+                <div class="upload-bar" id="musicBar"><i></i></div>
+              </label>
+              <label class="f check-row" style="align-self:end">
+                <input type="checkbox" id="musicActive" checked> Aktif
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="musicSubmit">Simpan</button>
+              <button type="button" class="btn btn-secondary" id="musicReset">Reset</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Daftar Lagu</h2>
+          <div class="toolbar">
+            <input type="text" id="musicSearch" placeholder="🔍 Cari judul...">
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Judul</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="musicList"></tbody>
+          </table></div>
+          <div class="pager" id="musicPager"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="admin-section" id="sec-settings">
+      <div class="card">
+        <h2>Pengaturan Website</h2>
+        <form id="settingsForm">
+          <div class="form-grid">
+            <label class="f">Nama Pasangan 1
+              <input type="text" id="setName1">
+            </label>
+            <label class="f">Nama Pasangan 2
+              <input type="text" id="setName2">
+            </label>
+            <label class="f">Tanggal Mulai Hubungan
+              <input type="date" id="setStartDate">
+            </label>
+            <label class="f full">Tagline Hero
+              <input type="text" id="setTagline">
+            </label>
+            <label class="f full">Pesan Hero
+              <textarea id="setHeroMsg" style="min-height:70px"></textarea>
+            </label>
+            <label class="f full">Pesan Kejutan
+              <textarea id="setSurprise" style="min-height:70px"></textarea>
+            </label>
+            <label class="f full">Teks Footer
+              <input type="text" id="setFooter">
+            </label>
+            <label class="f full">Pertanyaan Game (JSON)
+              <textarea id="setGameQ" style="min-height:120px" placeholder='[{"q":"...","options":["a","b"],"answer":0}]'></textarea>
+              <small style="font-weight:400;color:#a07e90">Format JSON array. Kosongkan untuk pakai pertanyaan bawaan.</small>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
