@@ -39,9 +39,9 @@ button { font-family: inherit; cursor: pointer; }
   position: absolute;
   bottom: -40px;
   color: var(--pink-soft);
-  opacity: .5;
+  opacity: .18;
   animation: floatUp linear infinite;
-  font-size: 18px;
+  font-size: 14px;
 }
 @keyframes floatUp {
   to { transform: translateY(-110vh) rotate(360deg); }

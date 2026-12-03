@@ -13,16 +13,16 @@ const $ = s => document.querySelector(s);
 // Floating hearts background
 function spawnHearts() {
   const bg = $('#heartsBg');
-  const symbols = ['♥', '♡', '💗', '💖'];
-  for (let i = 0; i < 18; i++) {
+  const symbols = ['♡', '♡', '♡', '♥'];
+  for (let i = 0; i < 8; i++) {
     const h = document.createElement('span');
     h.className = 'float-heart';
     h.textContent = symbols[Math.floor(Math.random() * symbols.length)];
     h.style.left = Math.random() * 100 + 'vw';
-    h.style.fontSize = 12 + Math.random() * 22 + 'px';
-    h.style.animationDuration = 9 + Math.random() * 14 + 's';
-    h.style.animationDelay = -Math.random() * 20 + 's';
-    h.style.opacity = 0.25 + Math.random() * 0.35;
+    h.style.fontSize = 10 + Math.random() * 14 + 'px';
+    h.style.animationDuration = 14 + Math.random() * 18 + 's';
+    h.style.animationDelay = -Math.random() * 30 + 's';
+    h.style.opacity = 0.12 + Math.random() * 0.15;
     bg.appendChild(h);
   }
 }
