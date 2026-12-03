@@ -169,6 +169,7 @@ button { font-family: inherit; cursor: pointer; }
   position: fixed; inset: 0; z-index: 300; background: rgba(60, 20, 40, .92);
   display: flex; align-items: center; justify-content: center; padding: 20px;
 }
+.lightbox[hidden] { display: none; }
 .lb-figure { max-width: 90vw; max-height: 85vh; text-align: center; }
 .lb-figure img { max-height: 65vh; border-radius: 14px; margin: 0 auto 14px; }
 .lb-figure h3 { color: #fff; font-family: var(--font-head); }
