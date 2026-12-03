@@ -277,6 +277,18 @@ button { font-family: inherit; cursor: pointer; }
 .letter-body { font-size: 1.02rem; line-height: 2; color: var(--text); white-space: pre-wrap; }
 .letter-foot { text-align: center; margin-top: 24px; font-family: var(--font-hand); font-size: 1.4rem; color: var(--mauve); }
 
+/* Game tabs */
+.game-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
+.game-tab {
+  padding: 10px 22px; border-radius: 50px; border: 2px solid var(--blush);
+  background: var(--cream); font-family: var(--font-head); font-weight: 600;
+  font-size: .88rem; color: var(--mauve); transition: all .2s;
+}
+.game-tab.active { background: linear-gradient(135deg, var(--rose), var(--mauve)); color: #fff; border-color: transparent; }
+.cq-turn { text-align: center; margin-bottom: 14px; }
+.cq-turn .who { font-family: var(--font-hand); font-size: 1.8rem; color: var(--rose); }
+.cq-turn .about { font-size: .85rem; color: #a07e90; font-weight: 700; }
+
 /* ---------- Game ---------- */
 .game-card {
   max-width: 680px; margin: 0 auto; background: var(--white);

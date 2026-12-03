@@ -327,9 +327,13 @@
             <label class="f full">Teks Footer
               <input type="text" id="setFooter">
             </label>
-            <label class="f full">Pertanyaan Game (JSON)
+            <label class="f full">Pertanyaan Kuis Biasa (JSON)
               <textarea id="setGameQ" style="min-height:120px" placeholder='[{"q":"...","options":["a","b"],"answer":0}]'></textarea>
-              <small style="font-weight:400;color:#a07e90">Format JSON array. Kosongkan untuk pakai pertanyaan bawaan.</small>
+              <small style="font-weight:400;color:#a07e90">Format JSON array. <b>answer</b> = index jawaban benar (mulai 0). Kosongkan untuk default.</small>
+            </label>
+            <label class="f full">Pertanyaan Kuis Saling Mengenal (JSON)
+              <textarea id="setCoupleQ" style="min-height:160px" placeholder='[{"q":"Makanan favorit pasanganmu?","options":["Pizza","Sushi","Burger","Pasta"]}]'></textarea>
+              <small style="font-weight:400;color:#a07e90">Format JSON array <b>tanpa answer</b> — sistem membandingkan jawaban kedua pemain. Kosongkan untuk default.</small>
             </label>
           </div>
           <div class="form-actions">

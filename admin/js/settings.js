@@ -9,6 +9,7 @@ const KEYS = [
   ['setSurprise', 'surprise_message'],
   ['setFooter', 'footer_text'],
   ['setGameQ', 'game_questions'],
+  ['setCoupleQ', 'couple_questions'],
 ];
 
 export async function initSettings() {
@@ -33,8 +34,10 @@ export async function initSettings() {
     btn.disabled = true;
     try {
       // validasi JSON game_questions jika diisi
-      const gq = $('#setGameQ').value.trim();
-      if (gq) JSON.parse(gq);
+      for (const id of ['setGameQ', 'setCoupleQ']) {
+        const v = $('#' + id).value.trim();
+        if (v) JSON.parse(v);
+      }
 
       for (const [elId, key] of KEYS) {
         await upsertSetting(key, $('#' + elId).value);

@@ -4,6 +4,7 @@ import { initTimeline } from './timeline.js';
 import { initCounter } from './counter.js';
 import { initLetters } from './letters.js';
 import { initGame } from './game.js';
+import { initCoupleQuiz } from './couplequiz.js';
 import { initVideos } from './videos.js';
 import { initMusic } from './music.js';
 import { initSurprise } from './surprise.js';
@@ -84,6 +85,7 @@ async function init() {
   initTimeline();
   initLetters();
   initGame();
+  initCoupleQuiz();
   initVideos();
   initMusic();
   initSurprise();

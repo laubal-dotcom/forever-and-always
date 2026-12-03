@@ -22,6 +22,7 @@ export const FALLBACK = {
     surprise_message: 'Aku bersyukur bisa menjalaninya bersamamu, hari ini dan selamanya.',
     footer_text: 'Dibuat dengan cinta untuk kita berdua.',
     game_questions: '[]',
+    couple_questions: '[]',
   },
   photos: [
     { id: 'f1', title: 'Pertemuan Pertama', description: 'Saat semuanya dimulai.', file_path: svg('Pertemuan Pertama', '#F8BBD0', '#D66C9B'), event_date: '2020-02-14', display_order: 1 },

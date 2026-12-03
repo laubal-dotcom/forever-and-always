@@ -101,12 +101,26 @@
       <h2 class="section-title reveal">Couple <span>Game</span></h2>
       <p class="section-sub reveal">Seberapa kenal kamu dengan pasanganmu?</p>
       <div class="game-card reveal" id="gameCard">
-        <div id="gameStart">
-          <p class="game-desc">Jawab pertanyaan tentang kalian berdua. Skor tertinggi untuk yang paling mengenal!</p>
-          <button class="btn btn-primary" id="gameStartBtn">Mulai Bermain</button>
+        <div class="game-tabs">
+          <button class="game-tab active" data-game="basic">Kuis Biasa</button>
+          <button class="game-tab" data-game="couple">Kuis Saling Mengenal ♥</button>
         </div>
-        <div id="gamePlay" hidden></div>
-        <div id="gameResult" hidden></div>
+        <div id="gameBasic">
+          <div id="gameStart">
+            <p class="game-desc">Jawab pertanyaan tentang kalian berdua. Skor tertinggi untuk yang paling mengenal!</p>
+            <button class="btn btn-primary" id="gameStartBtn">Mulai Bermain</button>
+          </div>
+          <div id="gamePlay" hidden></div>
+          <div id="gameResult" hidden></div>
+        </div>
+        <div id="gameCouple" hidden>
+          <div id="cqIntro">
+            <p class="game-desc">Mereka berdua saling menjawab pertanyaan tentang pasangannya. Main bergantian di satu perangkat — hasil akhirnya menunjukkan seberapa kenal kalian berdua!</p>
+            <button class="btn btn-primary" id="cqStartBtn">Mulai Bermain</button>
+          </div>
+          <div id="cqPlay" hidden></div>
+          <div id="cqResult" hidden></div>
+        </div>
       </div>
     </div>
   </section>

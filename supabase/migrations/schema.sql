@@ -254,5 +254,6 @@ insert into public.site_settings (setting_key, setting_value) values
   ('hero_message', 'Setiap momen bersamamu adalah hadiah terindah dalam hidupku.'),
   ('surprise_message', 'Aku bersyukur bisa menjalaninya bersamamu, hari ini dan selamanya.'),
   ('footer_text', 'Dibuat dengan cinta untuk kita berdua.'),
-  ('game_questions', '[]')
+  ('game_questions', '[]'),
+  ('couple_questions', '[]')
 on conflict (setting_key) do nothing;
