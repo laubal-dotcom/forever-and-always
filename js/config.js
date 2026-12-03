@@ -1,14 +1,15 @@
 // ============================================================
 // KONFIGURASI SUPABASE
 // ------------------------------------------------------------
-// Salin nilai dari Supabase Dashboard -> Project Settings -> API.
-// Yang dipakai di sini HANYA "anon public" key — aman untuk
+// Project: forever-always (org "Forever & Always")
+// Region: Asia Timur Laut (Tokyo) — ap-northeast-1
+// Yang dipakai di sini HANYA publishable key — aman untuk
 // frontend karena Row Level Security (RLS) sudah melindungi data.
-// JANGAN PERNAH memasukkan "service_role" key di file ini.
+// JANGAN PERNAH memasukkan service_role/secret key di file ini.
 // ============================================================
 
-export const SUPABASE_URL = '';
-export const SUPABASE_ANON_KEY = '';
+export const SUPABASE_URL = 'https://rtdymfjgzirxmzeksarv.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_FvCnxTsj2RLT7SnzGNLsCQ_ahAbXXJX';
 
 export const BUCKETS = {
   photos: 'photos',
