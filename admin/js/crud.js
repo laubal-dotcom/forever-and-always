@@ -15,6 +15,35 @@ import {
 
 const PAGE_SIZE = 10;
 
+// ---------- HEIC/HEIF -> JPEG (iPhone) ----------
+let heic2anyPromise = null;
+function loadHeic2Any() {
+  if (window.heic2any) return Promise.resolve();
+  if (!heic2anyPromise) {
+    heic2anyPromise = new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+      s.onload = res; s.onerror = () => rej(new Error('Gagal memuat konverter HEIC'));
+      document.head.appendChild(s);
+    });
+  }
+  return heic2anyPromise;
+}
+
+async function maybeConvertHeic(file) {
+  const isHeic = /image\/hei[cf]/i.test(file.type) || /\.(heic|heif)$/i.test(file.name);
+  if (!isHeic) return file;
+  try {
+    toast('Mengonversi HEIC ke JPG...', 'info');
+    await loadHeic2Any();
+    const blob = await window.heic2any({ blob: file, toType: 'image/jpeg', quality: 0.92 });
+    const out = Array.isArray(blob) ? blob[0] : blob;
+    return new File([out], file.name.replace(/\.(heic|heif)$/i, '.jpg'), { type: 'image/jpeg' });
+  } catch (e) {
+    throw new Error('File HEIC gagal dikonversi: ' + e.message);
+  }
+}
+
 export function initCrud(cfg) {
   const state = { rows: [], filtered: [], page: 1 };
   const form = $(`#${cfg.prefix}Form`);
@@ -162,7 +191,8 @@ export function initCrud(cfg) {
       const uploaded = {};
       for (const f of cfg.files || []) {
         const input = $(f.input);
-        const file = input?.files?.[0];
+        let file = input?.files?.[0];
+        if (file) file = await maybeConvertHeic(file);
         if (file) {
           const errV = validateFile(file, f.bucket);
           if (errV) throw new Error(errV);
@@ -253,8 +283,11 @@ export function initCrud(cfg) {
   // preview file input
   cfg.files?.forEach(f => {
     if (f.preview) {
-      $(f.input)?.addEventListener('change', e => {
-        const file = e.target.files?.[0];
+      $(f.input)?.addEventListener('change', async e => {
+        let file = e.target.files?.[0];
+        if (file) {
+          try { file = await maybeConvertHeic(file); } catch { /* biarkan preview kosong */ }
+        }
         if (file && file.type.startsWith('image/')) {
           const img = $(f.preview);
           img.src = URL.createObjectURL(file);
